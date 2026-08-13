@@ -1,0 +1,16 @@
+﻿# Local secrets and Splunk credentials
+.env
+.env.*
+splunkclouduf.spl
+*credentials*.spl
+secrets/
+raw/
+
+# Unsanitized investigation exports
+siem_work.csv
+siem3.csv
+
+# Local files
+*.log
+Thumbs.db
+.DS_Store

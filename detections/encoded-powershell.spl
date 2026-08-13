@@ -1,0 +1,12 @@
+﻿index=main sourcetype="XmlWinEventLog:Microsoft-Windows-Sysmon/Operational"
+| rex field=_raw "<EventID[^>]*>(?<SysmonEventID>\d+)</EventID>"
+| rex field=_raw "Name=['\"]Image['\"]>(?<Image>[^<]+)"
+| rex field=_raw "Name=['\"]CommandLine['\"]>(?<CommandLine>[^<]+)"
+| rex field=_raw "Name=['\"]ParentImage['\"]>(?<ParentImage>[^<]+)"
+| rex field=_raw "Name=['\"]User['\"]>(?<User>[^<]+)"
+| search SysmonEventID=1 Image="*\\powershell.exe"
+| search (CommandLine="*-EncodedCommand*" OR CommandLine="*-enc *")
+| eval Severity="Medium"
+| eval Detection="Encoded PowerShell execution"
+| table _time host User Image CommandLine ParentImage Severity Detection
+| sort 0 - _time

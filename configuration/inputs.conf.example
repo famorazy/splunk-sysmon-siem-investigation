@@ -1,0 +1,7 @@
+[WinEventLog://Microsoft-Windows-Sysmon/Operational]
+disabled = 0
+start_from = oldest
+current_only = 0
+checkpointInterval = 5
+renderXml = true
+index = main

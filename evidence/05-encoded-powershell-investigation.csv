@@ -1,0 +1,2 @@
+"_time",host,User,Image,ParentImage,Indicators,Severity,Finding,Disposition
+"2026-08-12T16:01:50.071+0000","DESKTOP-BP75RA6","DESKTOP-BP75RA6\User","C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe","C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe","-NoProfile; -ExecutionPolicy Bypass; -EncodedCommand",Medium,"Encoded PowerShell execution detected","Expected controlled lab activity"
